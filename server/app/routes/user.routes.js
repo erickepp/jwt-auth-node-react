@@ -1,10 +1,9 @@
 const express = require('express');
 const router = express.Router();
-const userMiddleware = require('../middlewares/user.middleware');
+const authMiddleware = require('../middlewares/auth.middleware');
 const userController = require('../controllers/user.controller');
-const me = '/me';
-
-router.get(me, userMiddleware.autenticateToken, userController.me);
+    
+router.get('/me', authMiddleware.requireAuth, userController.me);
 
 router.post('', userController.registerUser);
 

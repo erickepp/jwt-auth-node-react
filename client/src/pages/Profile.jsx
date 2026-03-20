@@ -1,6 +1,6 @@
+import api from "../api/apiClient";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { privateApi } from "../api/apiClient";
 
 function Profile() {
   const navigate = useNavigate();
@@ -9,7 +9,7 @@ function Profile() {
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        const response = await privateApi.get('/users/me');
+        const response = await api.get('/users/me', { withCredentials: true });
         alert(response.data.message);
         setUser(response.data.user);
       } catch (error) {
@@ -31,9 +31,13 @@ function Profile() {
 
         <button
           style={styles.button}
-          onClick={() => {
-            localStorage.removeItem('token');
-            navigate('/login');
+          onClick={async () => {
+            try {
+              await api.post('/auth/logout', {}, { withCredentials: true });
+              navigate('/login');
+            } catch (error) {
+              alert(error.response?.data?.error);
+            }
           }}>
           Cerrar sesión
         </button>

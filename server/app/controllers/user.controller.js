@@ -5,7 +5,7 @@ const me = async (req, res) => {
     try {
         const data = await fs.readFile('data.json', 'utf-8');
         const users = JSON.parse(data);
-        const foundUser = users.find(u => u.id === req.user.sub);
+        const foundUser = users.find(u => u.id === req.auth.sub);
         delete foundUser.hashedPassword;
         res.json({ message: 'Acceso permitido', user: foundUser });
     } catch (error) {

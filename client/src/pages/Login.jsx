@@ -1,6 +1,6 @@
+import api from "../api/apiClient";
 import { useNavigate } from "react-router-dom";
 import { darkStyles } from "../styles/darkStyles";
-import { publicApi } from "../api/apiClient";
 
 function Login() {
   const navigate = useNavigate();
@@ -10,9 +10,8 @@ function Login() {
     const formData = new FormData(e.target);
 
     try {
-      const response = await publicApi.post('/auth/login', formData);
+      const response = await api.post('/auth/login', formData, { withCredentials: true });
       alert(response.data.message);
-      localStorage.setItem('token', response.data.token);
       navigate("/profile");
     } catch (error) {
       alert(error.response?.data?.error);

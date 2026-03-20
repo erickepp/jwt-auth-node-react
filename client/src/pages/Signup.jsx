@@ -1,6 +1,6 @@
+import api from "../api/apiClient";
 import { useNavigate } from "react-router-dom";
 import { darkStyles } from "../styles/darkStyles";
-import { publicApi } from "../api/apiClient";
 
 function Signup() {
   const navigate = useNavigate();
@@ -10,7 +10,7 @@ function Signup() {
     const formData = new FormData(e.target);
 
     try {
-      const response = await publicApi.post('/users', formData);
+      const response = await api.post('/users', formData);
       alert(response.data.message);
       navigate("/");
     } catch (error) {
